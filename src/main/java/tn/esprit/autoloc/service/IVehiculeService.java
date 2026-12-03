@@ -8,4 +8,5 @@ public interface IVehiculeService {
     List<Vehicule> listerVehicules();
     Vehicule trouverVehicule(Long id);
     void supprimerVehicule(Long id);
+    Vehicule modifierVehicule(Vehicule vehicule);
 }

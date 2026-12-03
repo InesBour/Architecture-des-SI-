@@ -8,4 +8,5 @@ public interface IReservationService {
     List<Reservation> listerReservations();
     Reservation trouverReservation(Long id);
     void supprimerReservation(Long id);
+    Reservation modifierReservation(Reservation reservation);
 }

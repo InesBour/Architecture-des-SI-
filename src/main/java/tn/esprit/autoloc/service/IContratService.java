@@ -8,4 +8,5 @@ public interface IContratService {
     List<Contrat> listerContrats();
     Contrat trouverContrat(Long id);
     void supprimerContrat(Long id);
+    Contrat modifierContrat(Contrat contrat);
 }

@@ -33,4 +33,9 @@ public class VehiculeServiceImpl implements IVehiculeService {
     public void supprimerVehicule(Long id) {
         vehiculeRepository.deleteById(id);
     }
+
+    @Override
+    public Vehicule modifierVehicule(Vehicule vehicule) {
+        return vehiculeRepository.save(vehicule);
+    }
 }

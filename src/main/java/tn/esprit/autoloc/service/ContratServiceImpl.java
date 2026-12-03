@@ -33,4 +33,9 @@ public class ContratServiceImpl implements IContratService {
     public void supprimerContrat(Long id) {
         contratRepository.deleteById(id);
     }
+
+    @Override
+    public Contrat modifierContrat(Contrat contrat) {
+        return contratRepository.save(contrat);
+    }
 }

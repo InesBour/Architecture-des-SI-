@@ -33,4 +33,9 @@ public class ClientServiceImpl implements IClientService {
     public void supprimerClient(Long id) {
         clientRepository.deleteById(id);
     }
+
+    @Override
+    public Client modifierClient(Client client) {
+        return clientRepository.save(client);
+    }
 }

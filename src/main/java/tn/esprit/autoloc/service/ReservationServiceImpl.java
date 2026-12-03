@@ -33,4 +33,9 @@ public class ReservationServiceImpl implements IReservationService {
     public void supprimerReservation(Long id) {
         reservationRepository.deleteById(id);
     }
+
+    @Override
+    public Reservation modifierReservation(Reservation reservation) {
+        return reservationRepository.save(reservation);
+    }
 }
