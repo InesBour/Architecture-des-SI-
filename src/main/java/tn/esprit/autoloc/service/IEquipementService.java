@@ -8,4 +8,5 @@ public interface IEquipementService {
     List<Equipement> listerEquipements();
     Equipement trouverEquipement(Long id);
     void supprimerEquipement(Long id);
+    Equipement modifierEquipement(Equipement equipement);
 }

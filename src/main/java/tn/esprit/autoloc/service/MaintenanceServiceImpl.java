@@ -33,4 +33,9 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     public void supprimerMaintenance(Long id) {
         maintenanceRepository.deleteById(id);
     }
+
+    @Override
+    public Maintenance modifierMaintenance(Maintenance maintenance) {
+        return maintenanceRepository.save(maintenance);
+    }
 }

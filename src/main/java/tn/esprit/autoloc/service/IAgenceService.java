@@ -8,4 +8,5 @@ public interface IAgenceService {
     List<Agence> listerAgences();
     Agence trouverAgence(Long id);
     void supprimerAgence(Long id);
+    Agence modifierAgence(Agence agence);
 }

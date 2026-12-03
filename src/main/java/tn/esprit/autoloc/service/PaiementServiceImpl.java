@@ -33,4 +33,9 @@ public class PaiementServiceImpl implements IPaiementService {
     public void supprimerPaiement(Long id) {
         paiementRepository.deleteById(id);
     }
+
+    @Override
+    public Paiement modifierPaiement(Paiement paiement) {
+        return paiementRepository.save(paiement);
+    }
 }

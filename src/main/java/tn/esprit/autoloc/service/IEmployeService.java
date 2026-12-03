@@ -8,4 +8,5 @@ public interface IEmployeService {
     List<Employe> listerEmployes();
     Employe trouverEmploye(Long id);
     void supprimerEmploye(Long id);
+    Employe modifierEmploye(Employe employe);
 }

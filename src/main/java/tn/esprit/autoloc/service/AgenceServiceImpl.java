@@ -33,4 +33,9 @@ public class AgenceServiceImpl implements IAgenceService {
     public void supprimerAgence(Long id) {
         agenceRepository.deleteById(id);
     }
+
+    @Override
+    public Agence modifierAgence(Agence agence) {
+        return agenceRepository.save(agence);
+    }
 }

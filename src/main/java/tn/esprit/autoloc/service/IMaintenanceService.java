@@ -8,4 +8,5 @@ public interface IMaintenanceService {
     List<Maintenance> listerMaintenances();
     Maintenance trouverMaintenance(Long id);
     void supprimerMaintenance(Long id);
+    Maintenance modifierMaintenance(Maintenance maintenance);
 }

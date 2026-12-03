@@ -33,4 +33,9 @@ public class EmployeServiceImpl implements IEmployeService {
     public void supprimerEmploye(Long id) {
         employeRepository.deleteById(id);
     }
+
+    @Override
+    public Employe modifierEmploye(Employe employe) {
+        return employeRepository.save(employe);
+    }
 }

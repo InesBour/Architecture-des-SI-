@@ -8,4 +8,5 @@ public interface IPaiementService {
     List<Paiement> listerPaiements();
     Paiement trouverPaiement(Long id);
     void supprimerPaiement(Long id);
+    Paiement modifierPaiement(Paiement paiement);
 }

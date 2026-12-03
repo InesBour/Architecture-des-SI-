@@ -33,4 +33,9 @@ public class EquipementServiceImpl implements IEquipementService {
     public void supprimerEquipement(Long id) {
         equipementRepository.deleteById(id);
     }
+
+    @Override
+    public Equipement modifierEquipement(Equipement equipement) {
+        return equipementRepository.save(equipement);
+    }
 }
