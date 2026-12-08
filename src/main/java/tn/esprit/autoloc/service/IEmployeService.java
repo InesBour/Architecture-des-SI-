@@ -5,8 +5,11 @@ import java.util.List;
 
 public interface IEmployeService {
     Employe ajouterEmploye(Employe employe);
+    Employe modifierEmploye(Employe employe);
     List<Employe> listerEmployes();
     Employe trouverEmploye(Long id);
     void supprimerEmploye(Long id);
-    Employe modifierEmploye(Employe employe);
+
+    Employe affecterEmployeAAgence(Long idEmploye, Long idAgence);
+    void desaffecterEmployeDeAgence(Long idEmploye);
 }

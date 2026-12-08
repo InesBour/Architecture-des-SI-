@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.web.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Reservation;
@@ -36,5 +37,18 @@ public class ReservationController {
     @DeleteMapping("/remove-reservation/{reservation-id}")
     public void removeReservation(@PathVariable("reservation-id") Long reservationId) {
         reservationService.supprimerReservation(reservationId);
+    }
+
+    @Operation(description = "Affecter un contrat à une réservation")
+    @PutMapping("/assign-contrat-to-reservation/{reservation-id}/{contrat-id}")
+    public Reservation assignContratToReservation(@PathVariable("reservation-id") Long reservationId,
+                                                  @PathVariable("contrat-id") Long contratId) {
+        return reservationService.affecterContratAReservation(reservationId, contratId);
+    }
+
+    @Operation(description = "Désaffecter le contrat d'une réservation")
+    @PutMapping("/unassign-contrat-from-reservation/{reservation-id}")
+    public void unassignContratFromReservation(@PathVariable("reservation-id") Long reservationId) {
+        reservationService.desaffecterContratDeReservation(reservationId);
     }
 }

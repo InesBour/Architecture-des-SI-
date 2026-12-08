@@ -5,8 +5,11 @@ import java.util.List;
 
 public interface IReservationService {
     Reservation ajouterReservation(Reservation reservation);
+    Reservation modifierReservation(Reservation reservation);
     List<Reservation> listerReservations();
     Reservation trouverReservation(Long id);
     void supprimerReservation(Long id);
-    Reservation modifierReservation(Reservation reservation);
+
+    Reservation affecterContratAReservation(Long idReservation, Long idContrat);
+    void desaffecterContratDeReservation(Long idReservation);
 }

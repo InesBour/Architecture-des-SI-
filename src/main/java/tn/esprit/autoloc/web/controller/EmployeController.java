@@ -45,4 +45,17 @@ public class EmployeController {
     public void removeEmploye(@PathVariable("employe-id") Long employeId) {
         employeService.supprimerEmploye(employeId);
     }
+
+    @Operation(description = "Affecter un employé à une agence")
+    @PutMapping("/assign-employe-to-agence/{employe-id}/{agence-id}")
+    public Employe assignEmployeToAgence(@PathVariable("employe-id") Long employeId,
+                                         @PathVariable("agence-id") Long agenceId) {
+        return employeService.affecterEmployeAAgence(employeId, agenceId);
+    }
+
+    @Operation(description = "Désaffecter un employé de son agence")
+    @PutMapping("/unassign-employe-from-agence/{employe-id}")
+    public void unassignEmployeFromAgence(@PathVariable("employe-id") Long employeId) {
+        employeService.desaffecterEmployeDeAgence(employeId);
+    }
 }

@@ -1,5 +1,6 @@
 package tn.esprit.autoloc.web.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.domain.Vehicule;
@@ -41,5 +42,32 @@ public class VehiculeController {
     @DeleteMapping("/remove-vehicule/{vehicule-id}")
     public void removeVehicule(@PathVariable("vehicule-id") Long vehiculeId) {
         vehiculeService.supprimerVehicule(vehiculeId);
+    }
+
+    @Operation(description = "Affecter un véhicule à une agence")
+    @PutMapping("/assign-vehicule-to-agence/{vehicule-id}/{agence-id}")
+    public Vehicule assignVehiculeToAgence(@PathVariable("vehicule-id") Long vehiculeId,
+                                           @PathVariable("agence-id") Long agenceId) {
+        return vehiculeService.affecterVehiculeAAgence(vehiculeId, agenceId);
+    }
+
+    @Operation(description = "Désaffecter un véhicule de son agence")
+    @PutMapping("/unassign-vehicule-from-agence/{vehicule-id}")
+    public void unassignVehiculeFromAgence(@PathVariable("vehicule-id") Long vehiculeId) {
+        vehiculeService.desaffecterVehiculeDeAgence(vehiculeId);
+    }
+
+    @Operation(description = "Affecter un équipement à un véhicule")
+    @PutMapping("/assign-equipement-to-vehicule/{vehicule-id}/{equipement-id}")
+    public Vehicule assignEquipementToVehicule(@PathVariable("vehicule-id") Long vehiculeId,
+                                               @PathVariable("equipement-id") Long equipementId) {
+        return vehiculeService.affecterEquipementAVehicule(vehiculeId, equipementId);
+    }
+
+    @Operation(description = "Désaffecter un équipement d'un véhicule")
+    @PutMapping("/unassign-equipement-from-vehicule/{vehicule-id}/{equipement-id}")
+    public void unassignEquipementFromVehicule(@PathVariable("vehicule-id") Long vehiculeId,
+                                               @PathVariable("equipement-id") Long equipementId) {
+        vehiculeService.desaffecterEquipementDeVehicule(vehiculeId, equipementId);
     }
 }
