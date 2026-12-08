@@ -9,13 +9,22 @@ import java.util.List;
 public class ReservationServiceImpl implements IReservationService {
 
     private final IReservationRepository reservationRepository;
+    private final ReservationValidator reservationValidator;
 
-    public ReservationServiceImpl(IReservationRepository reservationRepository) {
+    public ReservationServiceImpl(IReservationRepository reservationRepository,
+                                  ReservationValidator reservationValidator) {
         this.reservationRepository = reservationRepository;
+        this.reservationValidator = reservationValidator;
     }
 
     @Override
     public Reservation ajouterReservation(Reservation reservation) {
+        reservationValidator.validerPeriode(reservation.getDateDebut(), reservation.getDateFin());
+        return reservationRepository.save(reservation);
+    }
+
+    @Override
+    public Reservation modifierReservation(Reservation reservation) {
         return reservationRepository.save(reservation);
     }
 
@@ -32,10 +41,5 @@ public class ReservationServiceImpl implements IReservationService {
     @Override
     public void supprimerReservation(Long id) {
         reservationRepository.deleteById(id);
-    }
-
-    @Override
-    public Reservation modifierReservation(Reservation reservation) {
-        return reservationRepository.save(reservation);
     }
 }
